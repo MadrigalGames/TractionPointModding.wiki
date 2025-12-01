@@ -5,9 +5,9 @@ The Basis Toolbox is a collection of tools developed by Madrigal Ltd. and used i
 
 ## Download
 
-The Basis Toolbox is released under a non-commercial license. Read through the license agreement before using any of the tools in the package.
+The Basis Toolbox is released under a non-commercial license. Read through the license agreement before using any of the tools in the package. The package is delivered as a self-extracting installer. To uninstall the toolbox, simply delete the installation folder.
 
-TODO: Versions and download links here
+- [Basis Toolbox 2025.11.0](https://www.madrigalgames.com/packages/BasisToolbox_2025_11_0.exe)
 
 ## What is included?
 
