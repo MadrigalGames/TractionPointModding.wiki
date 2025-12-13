@@ -235,6 +235,8 @@ Mods loaded from the `mods` folder are called "Local" mods. Mods can also be "Pu
 
 You can publish and update your already published mods from the Steam Workshop mod wizard built into the game. You can find the wizard in the "mods" menu, as shown above.
 
+<img src="https://github.com/MadrigalGames/TractionPointModding/blob/main/Images/mod_manager_menu4.png">
+
 ## WASM vs. native code
 
 The Traction Point modding SDK is very powerful. In fact, it might be considered **too powerful** in the sense that mod creators wanting to cause harm to players can hide malware or other nasty surprises inside their mods. This is not a problem unique to Traction Point. Any game which allows mod creators to run arbitrary code in their mods can be used to deliver malicious code onto players computers.
