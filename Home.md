@@ -235,7 +235,7 @@ Mods loaded from the `mods` folder are called "Local" mods. Mods can also be "Pu
 
 You can publish and update your already published mods from the Steam Workshop mod wizard built into the game. You can find the wizard in the "mods" menu, as shown above.
 
-<img src="https://github.com/MadrigalGames/TractionPointModding/blob/main/Images/mod_manager_menu4.png">
+<img src="https://github.com/MadrigalGames/TractionPointModding/blob/main/Images/mod_manager4.png">
 
 ## WASM vs. native code
 
