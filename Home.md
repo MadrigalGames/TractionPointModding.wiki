@@ -104,8 +104,8 @@ If you want to create new data, ie. meshes, textures, sounds, particles, scripts
 * Any DCC tools you are planning to use, such as [Blender](https://www.blender.org/) for creating 3D models, [GIMP](https://www.gimp.org/) for editing textures etc.
 
 If you want to write code for your mod you will need:
-* [Zig](https://ziglang.org/), the programming language used to make the game as well as mods for it. [Which version?](Zig-Version)
-* A code editor. If you don't know which one to use, go with [VSCode](https://code.visualstudio.com/) and the [Zig extension](https://marketplace.visualstudio.com/items?itemName=ziglang.vscode-zig).
+* [C3](https://c3-lang.org/), the programming language used to make the game as well as mods for it.
+* A code editor. If you don't know which one to use, go with [VSCode](https://code.visualstudio.com/) and the [C3 extension](https://github.com/c3lang/vscode-c3).
 * The [Basis modding SDK](https://github.com/MadrigalGames/BasisModdingSDK).
 * The source code for [Meanslib](https://github.com/MadrigalGames/TractionPointModding/tree/main/MeansLib) (found in this repository).
 
@@ -126,12 +126,11 @@ In [ExampleMods/](https://github.com/MadrigalGames/TractionPointModding/tree/mai
 flyingscout\
     code\ # Code work folder
         src\
-            main.zig
-            flyingscout.zig
-            mod_controller.zig
+            main.c3
+            flyingscout.c3
+            mod_controller.c3
             ...
-        build.zig
-        build_utils.zig
+        project.json
     data\ # Data work folder
         flyingscout_res\
             _work\
@@ -154,7 +153,7 @@ flyingscout\
         mod.json
 ```
 
-The `code\` folder contains the Zig source code for the mod. It contains a standard [build.zig](https://ziglang.org/documentation/master/#Zig-Build-System) file which means that you can build the code by running the `zig build` command in that folder. The built code is put into the `build\` folder (flyingscout.wasm in this case). Don't try to build it just yet though. We'll need to set up a few things first (in the next section).
+The `code\` folder contains the C3 source code for the mod. It contains a standard `project.json` file which means that you can build the code by running the `c3c build` command in that folder. The built code is put into the `build\` folder (flyingscout.wasm in this case). Don't try to build it just yet though. We'll need to set up a few things first (in the next section).
 
 Similarily, the `data\` folder contains all of the data source files for building the resource packs for the mod. Any folder created in `data\` will become a resource pack. In other words, the `flyingscout_res\` folder and any data files inside of it gets packaged into `flyingscout_res.bp4`.
 
@@ -168,7 +167,7 @@ The `build\` folder should look familiar to you, as it contains the very same fi
 
 Let's run through the process of building the Flying Scout example mod, step-by-step. This will get you familiar with the process, plus it's a great way to make sure you have all the necessary tools set up properly.
 
-1. Start by installing [Zig](https://ziglang.org/). See [this page](Zig-Version) for information on which Zig version to use. I recommend adding zig.exe to your PATH env variable.
+1. Start by installing [C3](https://c3-lang.org/). I recommend adding c3c.exe to your PATH env variable.
 1. Download the [Basis Toolbox](Basis-Toolbox) and install it somewhere where you can find it later, eg. `C:\BasisToolbox`.
 1. Download or clone this repository into a folder on your harddrive, eg. `C:\TractionPointModding`.
 1. Download or clone the [Basis modding SDK](https://github.com/MadrigalGames/BasisModdingSDK) repository into a folder on your harddrive, eg. `C:\BasisModdingSDK`.
@@ -178,12 +177,12 @@ Let's run through the process of building the Flying Scout example mod, step-by-
     * Open the `build_data.bat` file, also found in the data folder, in a text editor and replace `<ASSET_SERVER_FOLDER_PATH_HERE>` with the actual path to the asset server folder, eg. `C:\BasisToolbox\AssetServer`.
     * Run the `build_data.bat` file to build the data for the mod. You should once again see the `flyingscout_res.bp4` file in the `build\` folder.
 1. Building the code:
-    * Open the `build.zig` file, found in the mod's code folder, eg. `C:\TractionPointModding\ExampleMods\flyingscout\code`.
-    * Update the constant `SdkPath` with the path to the Basis modding SDK folder, eg. `C:\BasisModdingSDK`.
-    * Update the constant `MeansLibPath` with the path to the Meanslib folder, eg. `C:\TractionPointModding\MeansLib`.
-    * From the mod's code folder, run the following command to build the code: `zig build`. You should once again see the `flyingscout.wasm` file in the `build\` folder.
+    * Open the `project.json` file, found in the mod's code folder, eg. `C:\TractionPointModding\ExampleMods\flyingscout\code`.
+    * Update `<BASIS_MODDING_SDK_PATH>` with the path to the Basis modding SDK folder, eg. `C:/BasisModdingSDK`.
+    * Update `<TRACTION_POINT_MODDING_SDK_PATH>` with the path to the Meanslib folder, eg. `C:/TractionPointModding`.
+    * From the mod's code folder, run the following command to build the code: `c3c build flyingscout_wasm`. You should once again see the `flyingscout.wasm` file in the `build\` folder.
 
-You can now make changes to the mod, change its name and ID in the `mod.json` file, etc. When you want to rebuild the data simply run the `build_data.bat` file again, and when you want to build the code just execute `zig build` from the code folder. In the next section we'll look at how to actually use the mod in the game.
+You can now make changes to the mod, change its name and ID in the `mod.json` file, etc. When you want to rebuild the data simply run the `build_data.bat` file again, and when you want to build the code just execute `c3c build flyingscout_wasm` from the code folder. In the next section we'll look at how to actually use the mod in the game.
 
 > [!NOTE]
 > What's up with those folders starting with a double underscore? Those are folders used by the Basis data conversion pipeline and they all live in the mod's data folder. Normally you don't have to care too much about them, but we'll quickly go through what they are here.
@@ -245,12 +244,7 @@ Because of this, most games use *code sandboxing* to prevent untrusted code from
 
 Mods can also be compiled into **native code**, ie. `.dll` files. In this form, the code is executed directly by the operating system, just like the code of the actual game. This means that the mod can do virtually anything it wants, including opening files and network connections, without telling the user.
 
-Whether or not to compile the mod code to WASM is set using a constant in the `build.zig` file:
-
-```cpp
-// Build the library as a WASM module, as opposed to a native library? Can be overridden with -Dbuild-as-wasm=[bool]
-const BuildAsWASM = true;
-```
+If you want to build the mod as a native dll you can run `c3c build` instead of `c3c build flyingscout_wasm`.
 
 By default, only sandboxed (ie. WASM) mods are allowed to run, but you can allow running native mods from the mod manager:
 
