@@ -255,12 +255,13 @@ There are a number of reasons why you might want to run native code mods. At the
 For example, at the time of writing, physics joints aren't available to WASM mods yet:
 
 ```cpp
-pub fn PhysicsJoint_setBreakForce(cppPtr: basis.CppPtr, jointType: u32, force: f32, torque: f32) void {
-    if (isWasm) {
-        @compileError("PhysicsJoint_setBreakForce not implemented for WASM yet.");
-    } else {
-        basis.bindings.fp._PhysicsJoint_setBreakForce(cppPtr, jointType, force, torque);
-    }
+fn void physicsJoint_setBreakForce(CppPtr cppPtr, uint jointType, float force, float torque)
+{
+	$if env::WASM:
+		basis::fatalErrorWithMessage("physicsJoint_setBreakForce is not implemented for wasm.");
+	$else
+		basis::bindings::funcPtr_PhysicsJoint_setBreakForce((uptr)cppPtr, jointType, force, torque);
+	$endif
 }
 ```
 
