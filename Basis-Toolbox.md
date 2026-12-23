@@ -16,6 +16,8 @@ The installation folder for the Basis Toolbox contains sub-folders for different
 
 ### TimbreEditor
 
+__NOTE! Timbre is no longer used by Traction Point. Download the [byProd editor](https://www.byprod.io/) and use that instead.__
+
 Timbre is Madrigal's audio design tool and playback runtime. The Timbre Editor uses a node-based approach to audio design, letting you create sound effects, music, foley etc. by connecting different audio sources together into a node graph and driving parameters and signals at runtime through code.
 
 <img src="https://github.com/MadrigalGames/TractionPointModding/blob/main/Images/timbre_editor.png">
