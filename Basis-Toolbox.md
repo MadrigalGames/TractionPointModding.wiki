@@ -7,6 +7,7 @@ The Basis Toolbox is a collection of tools developed by Madrigal Ltd. and used i
 
 The Basis Toolbox is released under a non-commercial license. Read through the license agreement before using any of the tools in the package. The package is delivered as a self-extracting installer. To uninstall the toolbox, simply delete the installation folder.
 
+- [Basis Toolbox 2026.12.0](https://www.madrigalgames.com/packages/BasisToolbox_2026_12_0.exe)
 - [Basis Toolbox 2026.6.0](https://www.madrigalgames.com/packages/BasisToolbox_2026_6_0.exe)
 - [Basis Toolbox 2025.11.0](https://www.madrigalgames.com/packages/BasisToolbox_2025_11_0.exe)
 
@@ -16,7 +17,7 @@ The installation folder for the Basis Toolbox contains sub-folders for different
 
 ### TimbreEditor
 
-__NOTE! Timbre is no longer used by Traction Point. Download the [byProd editor](https://www.byprod.io/) and use that instead.__
+__NOTE! As of version 2026.12, Timbre is no longer used by Traction Point. Download the [byProd editor](https://www.byprod.io/) and use that instead.__
 
 Timbre is Madrigal's audio design tool and playback runtime. The Timbre Editor uses a node-based approach to audio design, letting you create sound effects, music, foley etc. by connecting different audio sources together into a node graph and driving parameters and signals at runtime through code.
 
