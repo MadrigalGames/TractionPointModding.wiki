@@ -22,8 +22,8 @@ Timbre is Madrigal's audio design tool and playback runtime. The Timbre Editor u
 
 <img src="https://github.com/MadrigalGames/TractionPointModding/blob/main/Images/timbre_editor.png">
 
-Modders can add audio to their mods by creating a so called **additive Timbre project** and loading it at startup through Zig code. The [Flying Scout 
-example mod](https://github.com/MadrigalGames/TractionPointModding/tree/main/ExampleMods/flyingscout) uses Timbre for the jet engine sound. You can find the project files in `data/flyingscout_res/_work/audio`. The Zig code for loading the additive project is in `mod_controller.zig`.
+Modders can add audio to their mods by creating a so called **additive Timbre project** and loading it at startup through C3 code. The [Flying Scout 
+example mod](https://github.com/MadrigalGames/TractionPointModding/tree/main/ExampleMods/flyingscout) uses Timbre for the jet engine sound. You can find the project files in `data/flyingscout_res/_work/audio`. The C3 code for loading the additive project is in `mod_controller.c3`.
 
 ### Converters
 
